@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Collection</title>
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f2f2f2;
+}
+
+/* Header */
+.header {
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Navbar */
+.navbar {
+  background: #333;
+  overflow: hidden;
+  display: none;
+}
+
+.navbar a {
+  float: left;
+  color: white;
+  padding: 14px 20px;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  background: #ddd;
+  color: black;
+}
+
+.right {
+  float: right;
+}
+
+/* Login Section */
+#login {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+input {
+  padding: 10px;
+  width: 250px;
+  margin: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  background: #007BFF;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+#error {
+  color: red;
+  font-weight: bold;
+}
+
+/* Sections */
+.section {
+  display: none;
+  padding: 20px;
+}
+
+/* Car cards */
+.car {
+  background: white;
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 800px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.car img {
+  width: 25%;
+  border-radius: 6px;
+}
+
+/* Footer */
+.footer {
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+</style>
+
+<script>
+
+function login(event) {
+  event.preventDefault();
+
+  // No validation required, just proceed to home page
+  document.getElementById("login").style.display = "none";
+  document.getElementById("navbar").style.display = "block";
+  showSection("home");
+}
+
+function showSection(section) {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("cars").style.display = "none";
+  document.getElementById(section).style.display = "block";
+}
+
+function logout() {
+  document.getElementById("login").style.display = "block";
+  document.getElementById("navbar").style.display = "none";
+  document.getElementById("home").style.display = "none";
+  document.getElementById("cars").style.display = "none";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+  <h1>mr.abhishek_kohali Car Collection</h1>
+  <p>Explore Famous Cars</p>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+  <h2>Login</h2>
+  <form onsubmit="login(event)">
+    <input type="text" id="username" placeholder="Enter Username"><br>
+    <input type="password" id="password" placeholder="Enter Password"><br>
+    <button type="submit">Login</button>
+  </form>
+  <p id="error"></p>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar" id="navbar">
+  <a href="#" onclick="showSection('home')">Home</a>
+  <a href="#" onclick="showSection('cars')">Cars</a>
+  <a href="#" class="right" onclick="logout()">Logout</a>
+</div>
+
+<!-- HOME SECTION -->
+<div id="home" class="section">
+  <h2>Welcome to Car Collection</h2>
+  <p>
+    Car Collection is a website where you can explore different types of cars,
+    their design, performance, and history. Cars are one of the most important
+    inventions in transportation. Modern cars provide speed, comfort, and
+    advanced technology for drivers around the world.
+  </p>
+  <p>
+    This website shows some famous car brands including BMW, Dodge,
+    Ford Mustang, and Porsche. These cars are known for their powerful
+    engines, unique designs, and global popularity.
+  </p>
+</div>
+
+<!-- CARS SECTION -->
+<div id="cars" class="section">
+  <div class="car">
+    <h2>BMW</h2>
+    <img src="bmw.jpg" alt="BMW">
+    <p>
+      BMW is a German luxury automobile manufacturer founded in 1916.
+      BMW cars are known for their powerful engines, premium interiors,
+      and advanced driving technology.
+    </p>
+  </div>
+
+  <div class="car">
+    <h2>Dodge</h2>
+    <img src="dodge.jpg" alt="Dodge">
+    <p>
+      Dodge is an American automobile brand famous for powerful
+      muscle cars such as the Dodge Charger and Dodge Challenger.
+      These cars are known for strong V8 engines and aggressive design.
+    </p>
+  </div>
+
+  <div class="car">
+    <h2>Ford Mustang</h2>
+    <img src="mustang.jpg" alt="Ford Mustang">
+    <p>
+      The Ford Mustang is one of the most iconic muscle cars ever created.
+      First introduced in 1964, it became famous for its speed,
+      performance, and sporty design.
+    </p>
+  </div>
+
+  <div class="car">
+    <h2>Porsche</h2>
+    <img src="porsche.jpg" alt="Porsche">
+    <p>
+      Porsche is a German sports car company known for producing
+      high-performance luxury vehicles. The Porsche 911 is one of
+      the most famous sports cars in the world.
+    </p>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Car Collection Website</p>
+</div>
+
+</body>
+</html>
